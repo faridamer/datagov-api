@@ -11,11 +11,13 @@ app = FastAPI(
 )
 
 # ─── DB CONFIG ────────────────────────────────────────────────────────────────
+import os
+
 DB_CONFIG = {
-    "host":     "sql7.freesqldatabase.com",
-    "user":     "sql7821460",
-    "password": "DFeXcBNcBA",
-    "database": "sql7821460",
+    "host":     os.environ.get("DB_HOST", "sql7.freesqldatabase.com"),
+    "user":     os.environ.get("DB_USER", "sql7821460"),
+    "password": os.environ.get("DB_PASSWORD", ""),
+    "database": os.environ.get("DB_NAME", "sql7821460"),
     "port":     3306,
     "charset":  "utf8mb4",
 }
